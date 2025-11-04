@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saylani Sehat - Patient Booking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=logout"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+<link href="[https://fonts.googleapis.com/css?family=Material+Icons](https://fonts.googleapis.com/css?family=Material+Icons)|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp" rel="stylesheet">
+  </head>
+  <body
+    class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen"
+  >
+    <!-- Navigation -->
+
+    <nav class="bg-white/30 backdrop-blur-md shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div
+            class="flex items-center space-x-2 cursor-pointer"
+            onclick="showPage('home')"
+          >
+            <img
+              class="min-w-48 max-w-48"
+              src="./images/Saylani Sehat.png"
+              alt="Saylani Sehat Logo"
+            />
+          </div>
+
+          <div class="hidden lg:flex items-center space-x-8">
+            <a
+              id="navHome"
+              class="nav-link text-gray-700 hover:text-blue-600 cursor-pointer transition font-medium"
+              >Home</a
+            >
+            <a
+              id="navAbout"
+              class="nav-link text-gray-700 hover:text-blue-600 cursor-pointer transition font-medium"
+              >About</a
+            >
+            <a
+              id="navServices"
+              class="nav-link text-gray-700 hover:text-blue-600 cursor-pointer transition font-medium"
+              >Services</a
+            >
+            <a
+              id="navBooking"
+              class="nav-link text-gray-700 hover:text-blue-600 cursor-pointer transition font-medium"
+              >Book Now</a
+            >
+            <a
+              id="navMyAppointments"
+              class="nav-link text-gray-700 hover:text-blue-600 cursor-pointer transition font-medium"
+              >My Appointments</a
+            >
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <div
+              id="authLinks"
+              class="flex items-center space-x-4 **hidden sm:flex**"
+            >
+              <button
+                id="navLogin"
+                class="text-gray-700 hover:text-blue-600 font-medium transition"
+              >
+                Login
+              </button>
+              <button
+                id="navSignup"
+                class="bg-blue-800 text-white px-6 py-2 rounded-full hover:shadow-lg transition transform hover:scale-105"
+              >
+                Sign Up
+              </button>
+            </div>
+            <div id="userLinks" class="hidden flex items-center space-x-4">
+              <span
+                id="userEmail"
+                class="text-sm text-gray-600 hidden sm:inline"
+              ></span>
+              <button
+                id="navLogout"
+                class="bg-red-500 flex hidden sm:inline items-center justify-center text-white px-4 py-2 rounded-full hover:bg-red-600 transition sm:w-24 w-18"
+              >
+                <span class="material-symbols-outlined"> logout </span>
+              </button>
+            </div>
+
+            <button
+              id="mobile-menu-button"
+              class="lg:hidden p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100 transition"
+              aria-label="Toggle menu"
+            >
+              <svg
+                class="h-6 w-6"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16m-7 6h7"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="lg:hidden bg-white/90 backdrop-blur-md shadow-inner pb-3"
+      >
+        <div class="px-2 pt-2 space-y-1 sm:px-3">
+          <a
+            id="mobileNavHome"
+            class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 cursor-pointer"
+            >Home</a
+          >
+          <a
+            id="mobileNavAbout"
+            class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 cursor-pointer"
+            >About</a
+          >
+          <a
+            id="mobileNavServices"
+            class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 cursor-pointer"
+            >Services</a
+          >
+          <a
+            id="mobileNavBooking"
+            class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 cursor-pointer"
+            >Book Now</a
+          >
+          <a
+            id="mobileNavMyAppointments"
+            class="nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 cursor-pointer"
+            >My Appointments</a
+          >
+
+          <hr class="border-gray-200 my-2" />
+
+          <div id="mobileAuthLinks" class="pt-2">
+            <button
+              id="mobileNavLogin"
+              class="block w-full text-left px-3 py-2 rounded-md font-medium"
+            ></button>
+            <button
+              id="mobileNavSignup"
+              class="block w-full text-center mt-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-3 py-2 rounded-md text-base font-medium hover:shadow-lg transition transform hover:scale-[1.02]"
+            >
+              Sign Up
+            </button>
+          </div>
+          <div id="mobileUserLinks" class="hidden pt-2">
+            <span
+              class="block px-3 py-2 text-sm text-gray-600 border-b border-gray-100"
+              >User: <span id="mobileUserEmail" class="font-semibold"></span
+            ></span>
+            <button
+              id="mobileNavLogout"
+              class="block w-full text-center mt-2 bg-red-500 text-white px-3 py-2 rounded-md text-base font-medium hover:bg-red-600 transition"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden bg-gradient-to-br
+                from-blue-200/30 
+             
+                to-lime-400/30 
+                ">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 ">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 animate-fade-in">
+              <h1
+                class="text-5xl md:text-6xl font-bold leading-tight text-blue-700"
+              >
+                Your Health, <span class="text-[#9FE200]">Our Priority</span>
+              </h1>
+              <p class="text-xl text-gray-600">
+                Book appointments with top healthcare professionals in just a
+                few clicks. Simple, secure, and convenient.
+              </p>
+              <div class="flex gap-4">
+                <button
+                  onclick="showPage('booking')"
+                  class="text-blue-800 border border-blue-800 px-8 py-4 rounded-full text-lg font-semibold hover:shadow-xl transition transform hover:scale-105"
+                >
+                  Book Appointment
+                </button>
+                <button
+                  onclick="scrollToSection('services')"
+                  class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full text-lg font-semibold hover:border-blue-600 hover:text-blue-600 transition"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+            <div class="relative">
+              <!-- <div class="text-9xl animate-float"></div> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-4 text-blue-800">
+              About Saylani <span class="text-[#9FE200]">Sehat</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+              Transforming healthcare accessibility through innovative digital
+              solutions
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="p-8 rounded-2xl hover:shadow-xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-4">
+               <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="#1565C0"><path d="M200-80v-760h640l-80 200 80 200H280v360h-80Zm80-440h442l-48-120 48-120H280v240Zm0 0v-240 240Z"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Our Mission</h3>
+              <p class="text-gray-700">
+                To make quality healthcare accessible to everyone through
+                seamless digital appointment booking.
+              </p>
+            </div>
+            <div
+              class="p-8 rounded-2xl hover:shadow-xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0"><path d="M38-428q-18-36-28-73T0-576q0-112 76-188t188-76q63 0 120 26.5t96 73.5q39-47 96-73.5T696-840q112 0 188 76t76 188q0 38-10 75t-28 73q-11-19-26-34t-35-24q9-23 14-45t5-45q0-78-53-131t-131-53q-81 0-124.5 44.5T480-616q-48-56-91.5-100T264-760q-78 0-131 53T80-576q0 23 5 45t14 45q-20 9-35 24t-26 34ZM0-80v-63q0-44 44.5-70.5T160-240q13 0 25 .5t23 2.5q-14 20-21 43t-7 49v65H0Zm240 0v-65q0-65 66.5-105T480-290q108 0 174 40t66 105v65H240Zm540 0v-65q0-26-6.5-49T754-237q11-2 22.5-2.5t23.5-.5q72 0 116 26.5t44 70.5v63H780ZM480-210q-57 0-102 15t-53 35h311q-9-20-53.5-35T480-210Zm-320-70q-33 0-56.5-23.5T80-360q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T160-280Zm640 0q-33 0-56.5-23.5T720-360q0-34 23.5-57t56.5-23q34 0 57 23t23 57q0 33-23 56.5T800-280Zm-320-40q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-440q0 50-34.5 85T480-320Zm0-160q-17 0-28.5 11.5T440-440q0 17 11.5 28.5T480-400q17 0 28.5-11.5T520-440q0-17-11.5-28.5T480-480Zm0 40Zm1 280Z"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold mb-3">Expert Team</h3>
+              <p class="text-gray-700">
+                Connected with certified healthcare professionals across
+                multiple specialties.
+              </p>
+            </div>
+            <div
+              class="p-8 rounded-2xl hover:shadow-xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-4">
+<svg class="text-black" xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M420-360h120l-23-129q20-10 31.5-29t11.5-42q0-33-23.5-56.5T480-640q-33 0-56.5 23.5T400-560q0 23 11.5 42t31.5 29l-23 129Zm60 280q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/>
+</svg>              </div>
+              <h3 class="text-2xl font-bold mb-3">Secure & Private</h3>
+              <p class="text-gray-700">
+                Your health data is protected with industry-leading security
+                standards.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12">
+ <h2 class="text-4xl font-bold mb-4 text-blue-800">
+              Our<span class="text-[#9FE200]"> Services</span>
+            </h2>            <p class="text-xl text-gray-600">
+              Comprehensive healthcare solutions at your fingertips
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M300-840q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 5-.5 10t-.5 10h-80q1-5 1-10v-10q0-60-40-100t-100-40q-47 0-87 26.5T518-666h-76q-15-41-55-67.5T300-760q-60 0-100 40t-40 100v10q0 5 1 10H81q0-5-.5-10t-.5-10q0-94 63-157t157-63Zm-88 480h112q32 31 70 67t86 79q48-43 86-79t70-67h113q-38 42-90 91T538-158l-58 52-58-52q-69-62-120.5-111T212-360Zm230 40q13 0 22.5-7.5T478-347l54-163 35 52q5 8 14 13t19 5h320v-80H623l-69-102q-6-9-15.5-13.5T518-640q-13 0-22.5 7.5T482-613l-54 162-34-51q-5-8-14-13t-19-5H40v80h297l69 102q6 9 15.5 13.5T442-320Zm38-167Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Cardiology</h3>
+              <p class="text-gray-600">
+                Expert heart care and cardiovascular health services
+              </p>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M390-120q-51 0-88-35.5T260-241q-60-8-100-53t-40-106q0-21 5.5-41.5T142-480q-11-18-16.5-38t-5.5-42q0-61 40-105.5t99-52.5q3-51 41-86.5t90-35.5q26 0 48.5 10t41.5 27q18-17 41-27t49-10q52 0 89.5 35t40.5 86q59 8 99.5 53T840-560q0 22-5.5 42T818-480q11 18 16.5 38.5T840-400q0 62-40.5 106.5T699-241q-5 50-41.5 85.5T570-120q-25 0-48.5-9.5T480-156q-19 17-42 26.5t-48 9.5Zm130-590v460q0 21 14.5 35.5T570-200q20 0 34.5-16t15.5-36q-21-8-38.5-21.5T550-306q-10-14-7.5-30t16.5-26q14-10 30-7.5t26 16.5q11 16 28 24.5t37 8.5q33 0 56.5-23.5T760-400q0-5-.5-10t-2.5-10q-17 10-36.5 15t-40.5 5q-17 0-28.5-11.5T640-440q0-17 11.5-28.5T680-480q33 0 56.5-23.5T760-560q0-33-23.5-56T680-640q-11 18-28.5 31.5T613-587q-16 6-31-1t-20-23q-5-16 1.5-31t22.5-20q15-5 24.5-18t9.5-30q0-21-14.5-35.5T570-760q-21 0-35.5 14.5T520-710Zm-80 460v-460q0-21-14.5-35.5T390-760q-21 0-35.5 14.5T340-710q0 16 9 29.5t24 18.5q16 5 23 20t2 31q-6 16-21 23t-31 1q-21-8-38.5-21.5T279-640q-32 1-55.5 24.5T200-560q0 33 23.5 56.5T280-480q17 0 28.5 11.5T320-440q0 17-11.5 28.5T280-400q-21 0-40.5-5T203-420q-2 5-2.5 10t-.5 10q0 33 23.5 56.5T280-320q20 0 37-8.5t28-24.5q10-14 26-16.5t30 7.5q14 10 16.5 26t-7.5 30q-14 19-32 33t-39 22q1 20 16 35.5t35 15.5q21 0 35.5-14.5T440-250Zm40-230Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Neurology</h3>
+              <p class="text-gray-600">
+                Specialized brain and nervous system treatment
+              </p>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M320-680q-17 0-28.5-11.5T280-720q0-17 11.5-28.5T320-760h120v-80q0-17 11.5-28.5T480-880q17 0 28.5 11.5T520-840v80h120q17 0 28.5 11.5T680-720q0 17-11.5 28.5T640-680H320Zm40 600q-33 0-56.5-23.5T280-160v-360q0-50 35-85t85-35h160q50 0 85 35t35 85v360q0 33-23.5 56.5T600-80H360Zm0-80h240v-360q0-17-11.5-28.5T560-560H400q-17 0-28.5 11.5T360-520v40h80q17 0 28.5 11.5T480-440q0 17-11.5 28.5T440-400h-80v80h80q17 0 28.5 11.5T480-280q0 17-11.5 28.5T440-240h-80v80Zm0 0v-400 400Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Pediatrics</h3>
+              <p class="text-gray-600">
+                Comprehensive care for children's health
+              </p>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M540-440q17 0 28.5-11.5T580-480q0-7-1.5-12.5T574-503q11-4 18.5-14t7.5-23q0-17-11.5-28.5T560-580q-13 0-23 7t-14 19l-146-70q2-4 2.5-8t.5-8q0-17-11.5-28.5T340-680q-17 0-28.5 11.5T300-640q0 6 2 11.5t5 10.5q-11 4-19 14t-8 24q0 17 11.5 28.5T320-540q14 0 24-7.5t14-19.5l146 70-4 17q0 17 11.5 28.5T540-440ZM394-80q-16-47-24-92.5t-10-86q-2-40.5-.5-74.5t4.5-58q-1 0 0 0-22-5-50.5-12.5t-61-20.5Q220-437 186-455.5T119-500l50-70q39 35 81.5 55.5t78.5 32q36 11.5 60 15l24 3.5q18 1 28.5 15t7.5 32l-4.5 33.5q-4.5 33.5-5 83.5t7.5 109q8 59 33 111h-86Zm366 0h-80v-423q0-48-25.5-87T586-649L313-772l49-67 257 117q64 29 102.5 88T760-503v423Zm-280 0q-25-52-33-111t-7.5-109q.5-50 5-83.5L449-417q3-18-7.5-32T413-464l-24-3.5q-24-3.5-60-15t-78.5-32Q208-535 169-570q39 35 81.5 55.5t78.5 32q36 11.5 60 15l24 3.5q18 1 28.5 15t7.5 32l-4.5 33.5q-4.5 33.5-5 83.5t7.5 109q8 59 33 111Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Orthopedics</h3>
+              <p class="text-gray-600">
+                Bone, joint, and muscle care specialists
+              </p>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M80-120v-360q0-33 23.5-56.5T160-560h200v80q0 50 35 85t85 35q50 0 85-35t35-85v-80h200q33 0 56.5 23.5T880-480v360H80Zm80-80h640v-280H680q0 83-58.5 141.5T480-280q-83 0-141.5-58.5T280-480H160v280Zm320-240q-17 0-28.5-11.5T440-480q0-109 25-215t109-175q13-11 29-9.5t27 14.5q11 13 9.5 29T625-809q-70 59-87.5 148T520-480q0 17-11.5 28.5T480-440ZM230-340q13 0 21.5-8.5T260-370q0-13-8.5-21.5T230-400q-13 0-21.5 8.5T200-370q0 13 8.5 21.5T230-340Zm40 100q13 0 21.5-8.5T300-270q0-13-8.5-21.5T270-300q-13 0-21.5 8.5T240-270q0 13 8.5 21.5T270-240Zm460-100q13 0 21.5-8.5T760-370q0-13-8.5-21.5T730-400q-13 0-21.5 8.5T700-370q0 13 8.5 21.5T730-340ZM160-200h640-640Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">Dermatology</h3>
+              <p class="text-gray-600">Skin, hair, and nail health experts</p>
+            </div>
+            <div
+              class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
+            >
+              <div class="text-4xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#1565C0">
+    <path d="M540-80q-108 0-184-76t-76-184v-23q-86-14-143-80.5T80-600v-240h120v-40h80v160h-80v-40h-40v160q0 66 47 113t113 47q66 0 113-47t47-113v-160h-40v40h-80v-160h80v40h120v240q0 90-57 156.5T360-363v23q0 75 52.5 127.5T540-160q75 0 127.5-52.5T720-340v-67q-35-12-57.5-43T640-520q0-50 35-85t85-35q50 0 85 35t35 85q0 39-22.5 70T800-407v67q0 108-76 184T540-80Zm220-400q17 0 28.5-11.5T800-520q0-17-11.5-28.5T760-560q-17 0-28.5 11.5T720-520q0 17 11.5 28.5T760-480Zm0-40Z"/>
+</svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">General Practice</h3>
+              <p class="text-gray-600">
+                Primary care for all your health needs
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section
+        id="cta"
+        class="py-20 bg-blue-800"
+      >
+        <div class="max-w-4xl mx-auto text-center px-4">
+          <h2 class="text-4xl font-bold text-white mb-6">
+            Ready to Get Started?
+          </h2>
+          <p class="text-xl text-white/90 mb-8">
+            Join thousands of patients who trust Saylani Sehat for their
+            healthcare needs
+          </p>
+          <button
+            onclick="showPage('signup')"
+            class="bg-white text-[#9FE600] px-10 py-4 rounded-full text-lg font-bold hover:shadow-2xl transition transform hover:scale-105"
+          >
+            Create Your Account
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Signup Page -->
+    <div
+      id="signupPage"
+      class="page hidden min-h-screen flex items-center justify-center py-12 px-4"
+    >
+      <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+          <div class="text-6xl mb-4"></div>
+          <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+          <p class="text-gray-600 mt-2">Join Saylani Sehat today</p>
+        </div>
+        <form id="signupForm" class="space-y-6">
+          <div
+            id="signupError"
+            class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg"
+          ></div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="signupEmail"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="signupPassword"
+              required
+              minlength="6"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2"
+              >Confirm Password</label
+            >
+            <input
+              type="password"
+              id="signupConfirmPassword"
+              required
+              minlength="6"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:shadow-xl transition transform hover:scale-105"
+          >
+            Sign Up
+          </button>
+        </form>
+        <p class="text-center mt-6 text-gray-600">
+          Already have an account?
+          <a
+            id="showLogin"
+            class="text-blue-600 font-semibold hover:underline cursor-pointer"
+            >Login</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- Login Page -->
+    <div
+      id="loginPage"
+      class="page hidden min-h-screen flex items-center justify-center py-12 px-4"
+    >
+      <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+          <div class="text-6xl mb-4"></div>
+          <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
+          <p class="text-gray-600 mt-2">Login to your Saylani Sehat account</p>
+        </div>
+        <form id="loginForm" class="space-y-6">
+          <div
+            id="loginError"
+            class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg"
+          ></div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="loginEmail"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:shadow-xl transition transform hover:scale-105"
+          >
+            Login
+          </button>
+        </form>
+        <p class="text-center mt-6 text-gray-600">
+          Don't have an account?
+          <a
+            id="showSignup"
+            class="text-blue-600 font-semibold hover:underline cursor-pointer"
+            >Sign Up</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="bookingPage" class="page hidden py-12 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+          <div class="text-center mb-8">
+            <div class="text-6xl mb-4 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" height="45px" viewBox="0 -960 960 960" width="45px" fill="#9FE600"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v255l-80 80v-175H200v400h248l80 80H200Zm0-560h560v-80H200v80Zm0 0v-80 80ZM662-60 520-202l56-56 85 85 170-170 56 57L662-60Z"/></svg>
+            </div>
+            <h2 class="text-3xl font-bold text-blue-800">
+              Book an Appointment
+            </h2>
+            <p class="text-gray-600 mt-2">
+              Schedule your visit with our expert doctors
+            </p>
+          </div>
+          <form id="bookingForm" class="space-y-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2"
+                >Patient Name</label
+              >
+              <input
+                type="text"
+                id="patientName"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2"
+                >Select Doctor</label
+              >
+              <select
+                id="doctorSelect"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+              >
+                <option value="">Choose a doctor...</option>
+                <option value="1">Dr. Mehmood Alam - Cardiology</option>
+                <option value="2">Dr. Hina Ali - Neurology</option>
+                <option value="3">Dr. Shazia Mansoor - Pediatrics</option>
+                <option value="4">Dr. Muslim Shiekh - Orthopedics</option>
+                <option value="5">Dr. Kamran Jamal - Dermatology</option>
+                <option value="6">Dr. Qurat Ul Ain - General Practice</option>
+              </select>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Appointment Date</label
+                >
+                <input
+                  type="date"
+                  id="appointmentDate"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Appointment Time</label
+                >
+                <input
+                  type="time"
+                  id="appointmentTime"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2"
+                >Reason for Visit</label
+              >
+              <textarea
+                id="reason"
+                required
+                rows="4"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                placeholder="Please describe your symptoms or reason for consultation..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-blue-800 text-white py-4 rounded-lg font-semibold hover:shadow-xl transition transform hover:scale-105 text-lg"
+            >
+              Book Appointment
+            </button>
+          </form>
+        </div>
+
+        <!-- Doctor Cards -->
+        <div class="mt-12">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+            Our Expert Doctors
+          </h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/male.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Mehmood Alam
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                Cardiology
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                15 years of experience in cardiovascular care
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/lady.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Hina Ali
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                Neurology
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                Specialist in brain and nervous system disorders
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/shazia.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Shazia Mansoor
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                Pediatrics
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                Dedicated to children's health and wellness
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/muslim.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Muslim Sheikh
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                Orthopedics
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                Expert in bone and joint treatments
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/kamran.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Kamran Jamal
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                Dermatology
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                Skin care and cosmetic dermatology expert
+              </p>
+            </div>
+            <div
+              class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105"
+            >
+              <div class="text-5xl mb-3 text-center"><img class="h-64" src="./images/qurat.png" alt=""></div>
+              <h4 class="text-xl font-bold text-center mb-2">
+                Dr. Qurat Ul Ain
+              </h4>
+              <p class="text-blue-600 text-center font-semibold mb-3">
+                General Practice
+              </p>
+              <p class="text-gray-600 text-sm text-center">
+                Primary care physician for all ages
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Appointments Page -->
+    <div id="myAppointmentsPage" class="page hidden py-12 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <div class="text-6xl mb-4"></div>
+          <h2 class="text-4xl font-bold text-gray-800">My Appointments</h2>
+          <p class="text-gray-600 mt-2 text-lg">
+            Manage your scheduled appointments
+          </p>
+        </div>
+        <div id="appointmentsList" class="mb-8">
+          <!-- Appointments will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-blue-800 text-blue-800 py-12 mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <span class="text-3xl">
+                <img src='./images/Saylani Sehat.png' class="w-48" alt="">
+              </span>
+            </div>
+            <p class="">
+              Your trusted healthcare partner for quality medical services.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="">Home</a></li>
+              <li>
+                <a href="#" class="">About Us</a>
+              </li>
+              <li>
+                <a href="#" class="">Services</a>
+              </li>
+              <li>
+                <a href="#" class=""
+                  >Book Appointment</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-4">Services</h3>
+            <ul class="space-y-2">
+              <li>Cardiology</li>
+              <li>Neurology</li>
+              <li>Pediatrics</li>
+              <li>Orthopedics</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold mb-4">Contact</h3>
+            <ul class="space-y-2 ">
+              <li> info@Saylani Sehat.com</li>
+              <li> +1 (555) 123-4567</li>
+              <li> 123 Health Street, Medical City</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; 2024 Saylani Sehat. All rights reserved. Built with for
+            better healthcare.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in 1s ease-out;
+      }
+      * {
+        font-family: "Outfit", sans-serif;
+      }
+    </style>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
